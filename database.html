@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100b1d">
+<title>Splack — پایگاه دانش</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0a16;--panel:#191426;--line:#342746;--purple:#a77aff;--text:#f7f2ff;--muted:#a99dbb;--green:#73d6b1;--red:#ff8da5}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 70% -15%,#4a2b70 0,transparent 37%),var(--bg);color:var(--text);font-family:Vazirmatn,system-ui,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:24px}.header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#c5a5ff,#7441c6);font-size:22px}.brand b{font-size:21px}.brand small{display:block;color:var(--muted);font-size:10px}.btn{border:1px solid #4a3a60;background:#241b34;color:#e5d9f3;border-radius:11px;padding:9px 13px;font-size:11px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}.btn.primary{border:0;background:linear-gradient(135deg,#a77aff,#7041ce);color:#fff;font-weight:700}.btn.danger{border-color:#71384a;color:#ffafbd;background:#301c29}.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(290px,.7fr);gap:17px}.panel{background:#191426eF;border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:0 18px 50px #0002}.panel h1,.panel h2{margin:0 0 6px;font-size:16px}.sub{color:var(--muted);font-size:10px;line-height:1.9;margin:0 0 17px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:15px}.stat{padding:12px;border-radius:13px;background:#211a30;border:1px solid #342746}.stat strong{font-size:22px;display:block}.stat span{font-size:9px;color:var(--muted)}.field{display:grid;gap:6px;margin-bottom:12px}.field label{font-size:10px;color:#cfc2dd}.field input,.field textarea,.field select{width:100%;border:1px solid #443453;border-radius:11px;background:#100d19;color:var(--text);padding:10px 12px;outline:0;font-size:11px}.field textarea{min-height:125px;resize:vertical;line-height:1.9}.field input:focus,.field textarea:focus,.field select:focus{border-color:#9b72df;box-shadow:0 0 0 3px #9b72df18}.form-actions{display:flex;gap:8px;flex-wrap:wrap}.list-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 0 10px}.list-head h2{margin:0}.search{max-width:250px}.items{display:grid;gap:9px}.item{padding:13px;border:1px solid #352946;border-radius:13px;background:#20192e}.item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.item h3{margin:0;font-size:12px}.tag{display:inline-block;margin-top:5px;border:1px solid #4b3a61;border-radius:99px;padding:3px 8px;color:#c8b1e8;font-size:9px}.item p{font-size:10px;line-height:1.9;color:#b8acc7;white-space:pre-wrap;margin:9px 0 0}.item-actions{display:flex;gap:6px;flex-wrap:wrap}.item-actions button{font-size:9px;padding:6px 9px}.empty{padding:24px;text-align:center;border:1px dashed #514263;border-radius:13px;color:var(--muted);font-size:11px}.notice{padding:12px;border:1px solid #51416a;background:#211a30;border-radius:13px;color:#c6b6d9;font-size:10px;line-height:1.9;margin-top:14px}.toast{position:fixed;bottom:18px;left:18px;background:#2b2140;border:1px solid #6c5490;border-radius:12px;padding:11px 15px;font-size:11px;box-shadow:0 12px 40px #0008;z-index:5}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.shell{padding:15px}.header{align-items:flex-start}.panel{padding:15px}}@media(max-width:480px){.header{flex-direction:column}.stats{gap:6px}.stat{padding:9px}.stat strong{font-size:18px}.list-head{align-items:stretch;flex-direction:column}.search{max-width:none}}
+</style>
+</head>
+<body><main class="shell">
+<header class="header"><div class="brand"><div class="logo">▦</div><div><b>Splack Database</b><small>پایگاه دانش و حافظه محلی</small></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="index.html">← بازگشت به چت</a><button class="btn primary" id="exportBtn">خروجی پشتیبان JSON ↓</button><button class="btn" id="importBtn">واردکردن پشتیبان ↑</button><input id="importFile" type="file" accept="application/json,.json" hidden></div></header>
+<div class="grid">
+<section class="panel">
+<h1 id="formTitle">افزودن اطلاعات به پایگاه دانش</h1><p class="sub">مطالب، راهنماها، قوانین، مشخصات محصولات و نمونه‌کدها را اینجا ذخیره کن تا Splack بتواند آن‌ها را در همین مرورگر جست‌وجو کند.</p>
+<div class="field"><label for="title">عنوان مطلب</label><input id="title" maxlength="120" placeholder="مثلاً معرفی Splack Gecko"></div>
+<div class="field"><label for="category">دسته‌بندی</label><select id="category"><option>عمومی</option><option>شرکت</option><option>محصولات</option><option>فنی</option><option>برنامه‌نویسی</option><option>پروژه‌ها</option><option>پژوهش</option></select></div>
+<div class="field"><label for="tags">برچسب‌ها (با ویرگول جدا کن)</label><input id="tags" maxlength="300" placeholder="اسپلک، هوش مصنوعی، کدنویسی"></div>
+<div class="field"><label for="content">متن و اطلاعات</label><textarea id="content" maxlength="20000" placeholder="اطلاعاتی را وارد کن که می‌خواهی Splack بعداً پیدا کند…"></textarea></div>
+<div class="form-actions"><button class="btn primary" id="saveBtn">ذخیره در دیتابیس</button><button class="btn" id="cancelBtn" hidden>لغو ویرایش</button></div>
+<div class="notice">این دیتابیس از IndexedDB استفاده می‌کند؛ اطلاعات روی همین دستگاه و مرورگر ذخیره می‌شود. برای انتقال یا نگهداری نسخه پشتیبان، خروجی JSON بگیر. پاک‌کردن داده‌های سایت در مرورگر ممکن است این اطلاعات را حذف کند.</div>
+</section>
+<aside class="panel"><h2>وضعیت پایگاه داده</h2><p class="sub">آمار ذخیره‌سازی محلی این نسخه</p><div class="stats"><div class="stat"><strong id="knowledgeCount">—</strong><span>مطالب دانش</span></div><div class="stat"><strong id="chatCount">—</strong><span>پیام‌ها</span></div><div class="stat"><strong id="storageType">IDB</strong><span>نوع ذخیره‌سازی</span></div></div>
+<h2>ابزارهای دیتابیس</h2><p class="sub">از اطلاعات خودت نسخه پشتیبان تهیه کن یا تاریخچه چت را مدیریت کن.</p>
+<div style="display:grid;gap:9px"><button class="btn" id="exportKnowledge">دانلود فقط پایگاه دانش</button><button class="btn" id="clearChats">پاک‌کردن تاریخچه گفت‌وگو</button><button class="btn danger" id="clearAll">حذف همه اطلاعات محلی</button></div>
+<div class="notice">بدون سرور و بدون API هوش مصنوعی: این صفحه فقط داده‌های ذخیره‌شده را مدیریت می‌کند و اطلاعات را به فضای ابری ارسال نمی‌کند.</div></aside>
+</div>
+<section class="panel" style="margin-top:17px"><div class="list-head"><h2>مطالب ذخیره‌شده</h2><input class="field search" id="filter" placeholder="جست‌وجو در مطالب…"></div><div class="items" id="items"><div class="empty">در حال بارگذاری…</div></div></section>
+</main><div id="toast" class="toast" hidden></div>
+<script src="database.js"></script>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);let editing=null,allItems=[];
+function toast(message){const el=$("#toast");el.textContent=message;el.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.hidden=true,2600)}
+function escapeText(value){return String(value??"")}
+function resetForm(){editing=null;$("#title").value="";$("#category").value="عمومی";$("#tags").value="";$("#content").value="";$("#formTitle").textContent="افزودن اطلاعات به پایگاه دانش";$("#saveBtn").textContent="ذخیره در دیتابیس";$("#cancelBtn").hidden=true}
+async function refresh(){
+ const [knowledge,chats]=await Promise.all([SplackDB.all("knowledge"),SplackDB.all("chats")]);allItems=knowledge.sort((a,b)=>(b.updatedAt||"").localeCompare(a.updatedAt||""));
+ $("#knowledgeCount").textContent=knowledge.length;$("#chatCount").textContent=chats.length;render();
+}
+function render(){
+ const query=$("#filter").value.trim().toLocaleLowerCase("fa");const list=allItems.filter(x=>[x.title,x.category,x.tags,x.content].join(" ").toLocaleLowerCase("fa").includes(query));const root=$("#items");root.replaceChildren();
+ if(!list.length){const empty=document.createElement("div");empty.className="empty";empty.textContent=query?"مطلبی با این جست‌وجو پیدا نشد.":"هنوز مطلبی ذخیره نشده است.";root.append(empty);return}
+ list.forEach(item=>{
+  const card=document.createElement("article");card.className="item";const top=document.createElement("div");top.className="item-top";const info=document.createElement("div");const title=document.createElement("h3");title.textContent=item.title;const tag=document.createElement("span");tag.className="tag";tag.textContent=item.category||"عمومی";info.append(title,tag);const actions=document.createElement("div");actions.className="item-actions";
+  const edit=document.createElement("button");edit.className="btn";edit.textContent="ویرایش";edit.addEventListener("click",()=>editItem(item));
+  const del=document.createElement("button");del.className="btn danger";del.textContent="حذف";del.addEventListener("click",async()=>{if(!confirm("این مطلب از پایگاه دانش حذف شود؟"))return;await SplackDB.remove("knowledge",item.id);await refresh();toast("مطلب حذف شد.")});
+  actions.append(edit,del);top.append(info,actions);const body=document.createElement("p");body.textContent=item.content;card.append(top,body);if(item.tags){const tags=document.createElement("p");tags.textContent="برچسب‌ها: "+item.tags;card.append(tags)}root.append(card);
+ });
+}
+function editItem(item){editing=item.id;$("#title").value=item.title||"";$("#category").value=item.category||"عمومی";$("#tags").value=item.tags||"";$("#content").value=item.content||"";$("#formTitle").textContent="ویرایش مطلب";$("#saveBtn").textContent="ثبت تغییرات";$("#cancelBtn").hidden=false;window.scrollTo({top:0,behavior:"smooth"})}
+$("#saveBtn").addEventListener("click",async()=>{
+ const title=$("#title").value.trim(),content=$("#content").value.trim();if(!title||!content){toast("عنوان و متن مطلب را وارد کن.");return}
+ const now=new Date().toISOString();const item={title,category:$("#category").value,tags:$("#tags").value.trim(),content,updatedAt:now};
+ if(editing!==null){const old=await SplackDB.get("knowledge",editing);await SplackDB.put("knowledge",{...old,...item,id:editing})}else{item.createdAt=now;await SplackDB.add("knowledge",item)}
+ resetForm();await refresh();toast("اطلاعات در پایگاه دانش ذخیره شد.");
+});
+$("#cancelBtn").addEventListener("click",resetForm);$("#filter").addEventListener("input",render);
+function download(name,data){const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+$("#exportBtn").addEventListener("click",async()=>{download("splack-backup.json",await SplackDB.exportAll());toast("فایل پشتیبان آماده شد.")});
+$("#exportKnowledge").addEventListener("click",async()=>{download("splack-knowledge.json",{app:"Splack",format:1,knowledge:await SplackDB.all("knowledge")});toast("خروجی دانش آماده شد.")});
+$("#importBtn").addEventListener("click",()=>$("#importFile").click());
+$("#importFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());await SplackDB.importAll(data);await refresh();toast("پشتیبان با موفقیت وارد شد.")}catch(error){toast("خطا: "+error.message)}finally{e.target.value=""}});
+$("#clearChats").addEventListener("click",async()=>{if(!confirm("تمام پیام‌های ذخیره‌شده حذف شوند؟"))return;await SplackDB.clear("chats");await refresh();toast("تاریخچه گفت‌وگو پاک شد.")});
+$("#clearAll").addEventListener("click",async()=>{if(!confirm("همه دانش‌ها، پیام‌ها و تنظیمات محلی برای همیشه از این مرورگر حذف شوند؟"))return;await Promise.all([SplackDB.clear("chats"),SplackDB.clear("knowledge"),SplackDB.clear("settings")]);await refresh();toast("داده‌های محلی حذف شدند.")});
+refresh().catch(e=>toast("خطا در باز کردن دیتابیس: "+e.message));
+})();
+</script></body></html>
