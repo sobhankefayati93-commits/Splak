@@ -53,18 +53,20 @@
       return { app: "Splack", format: 1, exportedAt: new Date().toISOString(), chats, knowledge, settings };
     },
     async importAll(data) {
-      if (!data || data.app !== "Splack" || !Array.isArray(data.knowledge) || !Array.isArray(data.chats)) {
+      if (!data || data.app !== "Splack" || !Array.isArray(data.knowledge)) {
         throw new Error("فایل پشتیبان معتبر اسپلک نیست.");
       }
       await this.clear("knowledge");
-      await this.clear("chats");
       for (const item of data.knowledge) {
         const { id, ...clean } = item;
         await this.add("knowledge", clean);
       }
-      for (const item of data.chats) {
-        const { id, ...clean } = item;
-        await this.add("chats", clean);
+      if (Array.isArray(data.chats)) {
+        await this.clear("chats");
+        for (const item of data.chats) {
+          const { id, ...clean } = item;
+          await this.add("chats", clean);
+        }
       }
       if (Array.isArray(data.settings)) {
         await this.clear("settings");
